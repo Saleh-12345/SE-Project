@@ -266,7 +266,7 @@ export default function DoctorDetail() {
                   {selectedDate && selectedTime ? (
                     <div className="flex items-center text-sm font-medium text-primary">
                       <CheckCircle2 className="h-4 w-4 mr-2" />
-                      {formatDate(selectedDate.toISOString())} at {selectedTime}
+                      {formatDate(format(selectedDate, "yyyy-MM-dd"))} at {selectedTime}
                     </div>
                   ) : (
                     <div className="text-sm text-muted-foreground italic">

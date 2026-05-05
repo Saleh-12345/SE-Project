@@ -46,7 +46,7 @@ export default function MedicalHistory() {
                           <Stethoscope className="h-5 w-5 text-primary" />
                         </div>
                         <div>
-                          <p className="font-semibold text-foreground">Dr. {record.doctorName}</p>
+                          <p className="font-semibold text-foreground">{record.doctorName}</p>
                           <p className="text-xs text-muted-foreground">{record.specialty}</p>
                         </div>
                       </div>

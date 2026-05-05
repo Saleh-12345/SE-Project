@@ -131,7 +131,7 @@ export default function Appointments() {
                             {apt.doctorName.charAt(0)}
                           </div>
                           <div>
-                            <h3 className="font-semibold text-lg leading-tight">Dr. {apt.doctorName}</h3>
+                            <h3 className="font-semibold text-lg leading-tight">{apt.doctorName}</h3>
                             <p className="text-muted-foreground text-sm">{apt.specialty}</p>
                           </div>
                         </div>
