@@ -77,10 +77,14 @@ export default function DoctorDetail() {
         setLocation("/appointments");
       },
       onError: (err) => {
+        const message =
+          (err.data as { error?: string } | null)?.error ??
+          err.message ??
+          "There was a problem booking your appointment. Please try again.";
         toast({
           variant: "destructive",
           title: "Booking Failed",
-          description: err.error || "There was a problem booking your appointment. Please try again.",
+          description: message,
         });
       }
     });
