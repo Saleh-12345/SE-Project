@@ -31,10 +31,10 @@ export default function Dashboard() {
   }
 
   const stats = [
-    { label: "Upcoming Appointments", value: summary.upcomingAppointments, icon: Clock, color: "text-blue-600", bg: "bg-blue-50" },
-    { label: "Completed Visits", value: summary.completedAppointments, icon: CheckCircle2, color: "text-green-600", bg: "bg-green-50" },
-    { label: "Total Appointments", value: summary.totalAppointments, icon: CalendarDays, color: "text-primary", bg: "bg-primary/10" },
-    { label: "Total Spent", value: formatPKR(summary.totalSpent), icon: Wallet, color: "text-purple-600", bg: "bg-purple-50" },
+    { label: "Upcoming Appointments", value: summary.upcomingAppointments, icon: Clock, color: "text-blue-600", bg: "bg-blue-50", href: "/appointments?tab=upcoming" },
+    { label: "Completed Visits", value: summary.completedAppointments, icon: CheckCircle2, color: "text-green-600", bg: "bg-green-50", href: "/appointments?tab=completed" },
+    { label: "Total Appointments", value: summary.totalAppointments, icon: CalendarDays, color: "text-primary", bg: "bg-primary/10", href: "/appointments" },
+    { label: "Total Spent", value: formatPKR(summary.totalSpent), icon: Wallet, color: "text-purple-600", bg: "bg-purple-50", href: "/appointments?tab=completed" },
   ];
 
   return (
@@ -48,17 +48,19 @@ export default function Dashboard() {
         {stats.map((stat, i) => {
           const Icon = stat.icon;
           return (
-            <Card key={i} className="border-border shadow-sm">
-              <CardContent className="p-6 flex items-center space-x-4">
-                <div className={`p-3 rounded-full ${stat.bg}`}>
-                  <Icon className={`w-6 h-6 ${stat.color}`} />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-muted-foreground">{stat.label}</p>
-                  <h3 className="text-2xl font-bold mt-1">{stat.value}</h3>
-                </div>
-              </CardContent>
-            </Card>
+            <Link key={i} href={stat.href}>
+              <Card className="border-border shadow-sm hover:shadow-md hover:border-primary/30 transition-all cursor-pointer">
+                <CardContent className="p-6 flex items-center space-x-4">
+                  <div className={`p-3 rounded-full ${stat.bg}`}>
+                    <Icon className={`w-6 h-6 ${stat.color}`} />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">{stat.label}</p>
+                    <h3 className="text-2xl font-bold mt-1">{stat.value}</h3>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
           );
         })}
       </div>

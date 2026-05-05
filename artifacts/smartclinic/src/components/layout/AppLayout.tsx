@@ -1,7 +1,19 @@
+import { useState } from "react";
 import { ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { LayoutDashboard, Stethoscope, CalendarDays, ClipboardList, User, LogOut } from "lucide-react";
+import { LayoutDashboard, Stethoscope, CalendarDays, ClipboardList, User, LogOut, AlertCircle } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { useToast } from "@/hooks/use-toast";
 
 interface AppLayoutProps {
   children: ReactNode;
@@ -9,6 +21,8 @@ interface AppLayoutProps {
 
 export function AppLayout({ children }: AppLayoutProps) {
   const [location] = useLocation();
+  const [signOutOpen, setSignOutOpen] = useState(false);
+  const { toast } = useToast();
 
   const navigation = [
     { name: "Dashboard", href: "/", icon: LayoutDashboard },
@@ -17,6 +31,14 @@ export function AppLayout({ children }: AppLayoutProps) {
     { name: "Medical History", href: "/medical-history", icon: ClipboardList },
     { name: "Profile", href: "/profile", icon: User },
   ];
+
+  const handleSignOut = () => {
+    setSignOutOpen(false);
+    toast({
+      title: "Signed Out",
+      description: "You have been successfully signed out.",
+    });
+  };
 
   return (
     <div className="flex h-screen bg-background text-foreground overflow-hidden">
@@ -61,7 +83,10 @@ export function AppLayout({ children }: AppLayoutProps) {
               <span className="text-xs text-sidebar-foreground/60">Patient</span>
             </div>
           </div>
-          <button className="flex w-full items-center px-3 py-2 rounded-md text-sm font-medium text-destructive hover:bg-destructive/10 transition-colors">
+          <button
+            onClick={() => setSignOutOpen(true)}
+            className="flex w-full items-center px-3 py-2 rounded-md text-sm font-medium text-destructive hover:bg-destructive/10 transition-colors"
+          >
             <LogOut className="mr-3 h-5 w-5 flex-shrink-0" />
             Sign Out
           </button>
@@ -74,6 +99,30 @@ export function AppLayout({ children }: AppLayoutProps) {
           {children}
         </div>
       </main>
+
+      {/* Sign Out Confirmation */}
+      <AlertDialog open={signOutOpen} onOpenChange={setSignOutOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="flex items-center gap-2">
+              <AlertCircle className="h-5 w-5 text-destructive" />
+              Sign Out
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              Are you sure you want to sign out of Smart Clinic? You will need to sign in again to access your patient portal.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Stay Signed In</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={handleSignOut}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
+              Yes, Sign Out
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

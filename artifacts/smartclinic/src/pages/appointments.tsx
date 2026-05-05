@@ -19,11 +19,20 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useToast } from "@/hooks/use-toast";
+import { useSearch } from "wouter";
 
 type AppointmentStatus = "upcoming" | "completed" | "cancelled";
 
+function getInitialTab(search: string): AppointmentStatus {
+  const params = new URLSearchParams(search);
+  const tab = params.get("tab");
+  if (tab === "completed" || tab === "cancelled") return tab;
+  return "upcoming";
+}
+
 export default function Appointments() {
-  const [tab, setTab] = useState<AppointmentStatus>("upcoming");
+  const search = useSearch();
+  const [tab, setTab] = useState<AppointmentStatus>(() => getInitialTab(search));
   const [cancelId, setCancelId] = useState<number | null>(null);
   
   const queryClient = useQueryClient();
