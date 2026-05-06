@@ -8,6 +8,45 @@
 import * as zod from "zod";
 
 /**
+ * @summary Register a new user
+ */
+export const registerBodyPasswordMin = 6;
+
+export const RegisterBody = zod.object({
+  name: zod.string(),
+  email: zod.string().email(),
+  password: zod.string().min(registerBodyPasswordMin),
+  role: zod.enum(["patient", "doctor", "receptionist", "admin"]).optional(),
+});
+
+/**
+ * @summary Log in
+ */
+export const LoginBody = zod.object({
+  email: zod.string().email(),
+  password: zod.string(),
+});
+
+export const LoginResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  email: zod.string(),
+  role: zod.enum(["patient", "doctor", "receptionist", "admin"]),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Get current user
+ */
+export const GetMeResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  email: zod.string(),
+  role: zod.enum(["patient", "doctor", "receptionist", "admin"]),
+  createdAt: zod.coerce.date(),
+});
+
+/**
  * @summary Health check
  */
 export const HealthCheckResponse = zod.object({

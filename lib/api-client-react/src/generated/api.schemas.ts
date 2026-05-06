@@ -74,6 +74,46 @@ export interface DashboardSummary {
   nextAppointment?: Appointment;
 }
 
+export type AuthUserRole = (typeof AuthUserRole)[keyof typeof AuthUserRole];
+
+export const AuthUserRole = {
+  patient: "patient",
+  doctor: "doctor",
+  receptionist: "receptionist",
+  admin: "admin",
+} as const;
+
+export interface AuthUser {
+  id: number;
+  name: string;
+  email: string;
+  role: AuthUserRole;
+  createdAt: string;
+}
+
+export type RegisterBodyRole =
+  (typeof RegisterBodyRole)[keyof typeof RegisterBodyRole];
+
+export const RegisterBodyRole = {
+  patient: "patient",
+  doctor: "doctor",
+  receptionist: "receptionist",
+  admin: "admin",
+} as const;
+
+export interface RegisterBody {
+  name: string;
+  email: string;
+  /** @minLength 6 */
+  password: string;
+  role?: RegisterBodyRole;
+}
+
+export interface LoginBody {
+  email: string;
+  password: string;
+}
+
 export type ListDoctorsParams = {
   specialty?: string;
 };
