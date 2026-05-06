@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useLocation, useParams } from "wouter";
-import { useGetDoctor, useCreateAppointment, getListAppointmentsQueryKey, getGetDashboardSummaryQueryKey } from "@workspace/api-client-react";
+import { useGetDoctor, useCreateAppointment, getListAppointmentsQueryKey, getGetDashboardSummaryQueryKey, getGetDoctorQueryKey } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { formatPKR, formatDate } from "@/lib/format";
 import { useForm } from "react-hook-form";
@@ -38,7 +38,7 @@ export default function DoctorDetail() {
   const doctorId = Number(id);
 
   const { data: doctor, isLoading, isError } = useGetDoctor(doctorId, { 
-    query: { enabled: !isNaN(doctorId) } 
+    query: { enabled: !isNaN(doctorId), queryKey: getGetDoctorQueryKey(doctorId) } 
   });
 
   const createAppointment = useCreateAppointment();

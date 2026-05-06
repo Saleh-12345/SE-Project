@@ -4,8 +4,10 @@ import { CalendarDays, CheckCircle2, Clock, Wallet, ChevronRight, Stethoscope, C
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Link } from "wouter";
+import { useAuth } from "@/context/AuthContext";
 
 export default function Dashboard() {
+  const { user } = useAuth();
   const { data: summary, isLoading, isError } = useGetDashboardSummary();
 
   if (isLoading) {
@@ -40,7 +42,7 @@ export default function Dashboard() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Welcome back, Abdullah</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Welcome back, {user?.name ?? "there"}</h1>
         <p className="text-muted-foreground mt-1">Here is an overview of your healthcare journey.</p>
       </div>
 
